@@ -1,0 +1,802 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071b13">
+<title>Merry Christmas | A Special Surprise</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@300;400;500&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+ background:#07140f;
+ color:#fff5df;
+ font-family:Montserrat,sans-serif;
+ overflow-x:hidden;
+}
+
+body:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ z-index:-1;
+ background:
+ radial-gradient(ellipse at 50% 40%,#18533366,transparent 65%),
+ linear-gradient(140deg,#06150f,#102b1c,#050e0a);
+}
+
+#snow,#fireworks{
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+ pointer-events:none;
+}
+
+#snow{z-index:5}
+#fireworks{z-index:8}
+
+.music{
+ position:fixed;
+ top:15px;
+ right:14px;
+ z-index:20;
+ background:#10291d;
+ color:#f2d28d;
+ border:1px solid #b48a42;
+ border-radius:30px;
+ padding:11px 14px;
+ font-size:10px;
+}
+
+.screen{
+ display:none;
+ min-height:100svh;
+ padding:85px 22px 45px;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ position:relative;
+ z-index:2;
+}
+
+.screen.active{
+ display:flex;
+ animation:appear 1s ease;
+}
+
+@keyframes appear{
+ from{opacity:0;transform:translateY(20px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+.wrap{max-width:600px;width:100%;margin:auto}
+
+.gold{color:#edc777}
+.red{color:#e77d70}
+
+.top{
+ font-size:10px;
+ letter-spacing:4px;
+ color:#d7b66f;
+ margin-bottom:25px;
+ line-height:2;
+}
+
+h1{
+ font-family:'Cormorant Garamond',serif;
+ font-size:clamp(45px,12vw,76px);
+ color:#f0d28e;
+ font-weight:600;
+ line-height:1.1;
+}
+
+.script{
+ font-family:'Great Vibes',cursive;
+ color:#f3d89c;
+ font-size:clamp(38px,10vw,65px);
+ margin:18px 0;
+}
+
+p{
+ color:#d0c7b2;
+ font-size:13px;
+ line-height:2;
+}
+
+.line{
+ height:1px;
+ width:100px;
+ background:linear-gradient(90deg,transparent,#e7bd68,transparent);
+ margin:28px auto;
+}
+
+.btn{
+ border:1px solid #d0a451;
+ background:linear-gradient(135deg,#e9c77c,#a87832);
+ color:#142016;
+ padding:16px 24px;
+ margin:12px 5px;
+ font-weight:600;
+ font-size:10px;
+ letter-spacing:2px;
+ cursor:pointer;
+}
+
+.outline{
+ background:transparent;
+ color:#e8c779;
+}
+
+.tree{
+ font-size:100px;
+ margin:20px 0;
+ filter:drop-shadow(0 0 20px #e7bd68);
+ animation:swing 3s infinite ease-in-out;
+}
+
+@keyframes swing{
+ 50%{transform:rotate(3deg) scale(1.04)}
+}
+
+.timer{
+ display:flex;
+ justify-content:center;
+ gap:8px;
+ flex-wrap:wrap;
+ margin:30px 0;
+}
+
+.time{
+ background:#10271b;
+ border:1px solid #b28b48;
+ padding:14px 5px;
+ width:75px;
+}
+
+.time strong{
+ display:block;
+ color:#edcc80;
+ font-size:24px;
+}
+
+.time span{
+ font-size:8px;
+ color:#b9b49f;
+}
+
+.gift{
+ font-size:100px;
+ cursor:pointer;
+ display:inline-block;
+ margin:30px;
+ animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+ 50%{transform:translateY(-12px)}
+}
+
+.cards{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+ margin:28px 0;
+}
+
+.card{
+ border:1px solid #967640;
+ background:#10281b;
+ padding:23px 10px;
+ min-height:120px;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ gap:12px;
+}
+
+.card b{
+ color:#f1d18b;
+ font-family:'Cormorant Garamond',serif;
+ font-size:22px;
+}
+
+.card span{
+ color:#c4bda9;
+ font-size:10px;
+ line-height:1.8;
+}
+
+.letter{
+ background:linear-gradient(145deg,#163523,#0a1910);
+ border:1px solid #b18a49;
+ padding:25px 20px;
+ text-align:left;
+ color:#eee0c5;
+ font-family:'Cormorant Garamond',serif;
+ font-size:19px;
+ line-height:2;
+ min-height:260px;
+}
+
+.letter h2{
+ text-align:center;
+ color:#edcb81;
+ font-size:30px;
+ margin-bottom:20px;
+}
+
+.big{
+ font-family:Georgia,serif;
+ font-size:clamp(75px,22vw,130px);
+ color:#eecb7d;
+ text-shadow:0 0 35px #d3a64c;
+}
+
+footer{
+ margin-top:35px;
+ font-size:9px;
+ letter-spacing:3px;
+ color:#c2a76d;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="snow"></canvas>
+<canvas id="fireworks"></canvas>
+
+<button class="music" id="musicBtn" onclick="toggleMusic()">
+♫ MUSIC OFF
+</button>
+
+<!-- 1 OPENING -->
+
+<section class="screen active" id="s1">
+<div class="wrap">
+
+ <div class="top">✦ THE MAGIC OF CHRISTMAS ✦</div>
+
+ <div class="script">A Little Christmas</div>
+
+ <h1>Surprise!</h1>
+
+ <div class="line"></div>
+
+ <p>
+ The most wonderful time of the year
+ is here...
+ <br><br>
+ And someone deserves a little extra magic.
+ </p>
+
+ <button class="btn" onclick="next(2)">
+ OPEN YOUR CHRISTMAS SURPRISE 🎁
+ </button>
+
+ <footer>MADE WITH LOVE • CHRISTMAS 2026</footer>
+</div>
+</section>
+
+<!-- 2 COUNTDOWN -->
+
+<section class="screen" id="s2">
+<div class="wrap">
+
+ <div class="top">THE MOST WONDERFUL TIME OF THE YEAR</div>
+
+ <h1>Christmas</h1>
+
+ <div class="script">is almost here!</div>
+
+ <div class="timer">
+  <div class="time">
+   <strong id="d">00</strong><span>DAYS</span>
+  </div>
+  <div class="time">
+   <strong id="h">00</strong><span>HOURS</span>
+  </div>
+  <div class="time">
+   <strong id="m">00</strong><span>MINUTES</span>
+  </div>
+  <div class="time">
+   <strong id="s">00</strong><span>SECONDS</span>
+  </div>
+ </div>
+
+ <p>
+ May this Christmas bring warmth,
+ laughter and beautiful memories.
+ </p>
+
+ <button class="btn" onclick="next(3)">NEXT SURPRISE →</button>
+
+</div>
+</section>
+
+<!-- 3 CHRISTMAS TREE -->
+
+<section class="screen" id="s3">
+<div class="wrap">
+
+ <div class="top">A LITTLE CHRISTMAS MAGIC</div>
+
+ <h1>The Christmas Tree</h1>
+
+ <div class="tree">🎄</div>
+
+ <div class="script">Let it sparkle!</div>
+
+ <p>
+ Every little light represents a wish.
+ <br>
+ May your life shine just as brightly.
+ </p>
+
+ <button class="btn" onclick="next(4)">CONTINUE →</button>
+
+</div>
+</section>
+
+<!-- 4 GIFT -->
+
+<section class="screen" id="s4">
+<div class="wrap">
+
+ <div class="top">SOMETHING SPECIAL FOR YOU</div>
+
+ <h1>Unwrap Your Gift</h1>
+
+ <p>Tap the gift box to reveal your surprise.</p>
+
+ <div class="gift" id="gift" onclick="openGift()">🎁</div>
+
+ <div id="giftMessage" style="display:none">
+  <div class="script">You are a blessing! ❤️</div>
+  <p>
+   The best gifts aren't always wrapped.
+   Sometimes they are the people
+   who make our lives beautiful.
+  </p>
+ </div>
+
+ <button class="btn" onclick="next(5)">NEXT SURPRISE →</button>
+
+</div>
+</section>
+
+<!-- 5 CHRISTMAS WISHES -->
+
+<section class="screen" id="s5">
+<div class="wrap">
+
+ <div class="top">A FEW WISHES FROM MY HEART</div>
+
+ <h1>For My Sister</h1>
+
+ <div class="cards">
+
+  <div class="card">
+   <b>Happiness ❤️</b>
+   <span>May your smile never fade.</span>
+  </div>
+
+  <div class="card">
+   <b>Love ✨</b>
+   <span>May you always feel appreciated.</span>
+  </div>
+
+  <div class="card">
+   <b>Success 🌟</b>
+   <span>May your dreams come true.</span>
+  </div>
+
+  <div class="card">
+   <b>Peace 🕊️</b>
+   <span>May your heart always find peace.</span>
+  </div>
+
+ </div>
+
+ <button class="btn" onclick="next(6)">READ YOUR LETTER →</button>
+
+</div>
+</section>
+
+<!-- 6 LETTER -->
+
+<section class="screen" id="s6">
+<div class="wrap">
+
+ <div class="top">A LETTER FROM YOUR BROTHER</div>
+
+ <h1 style="font-size:45px">Dear Sister...</h1>
+
+ <div class="letter">
+  <h2>Merry Christmas ♡</h2>
+  <div id="typed"></div>
+ </div>
+
+ <button class="btn" onclick="showFull()">READ FULL LETTER</button>
+
+ <br>
+
+ <button class="btn outline" onclick="next(7)">
+ FINAL SURPRISE →
+ </button>
+
+</div>
+</section>
+
+<!-- 7 SANTA -->
+
+<section class="screen" id="s7">
+<div class="wrap">
+
+ <div class="top">A MESSAGE FROM THE NORTH POLE</div>
+
+ <div style="font-size:90px;margin:20px">🎅</div>
+
+ <h1 style="font-size:48px">Ho Ho Ho!</h1>
+
+ <div class="script">Santa has a message!</div>
+
+ <div class="letter" style="text-align:center">
+  <p style="font-size:16px">
+   Dear Sister,
+
+   <br><br>
+
+   This Christmas, remember that
+   the greatest magic is kindness,
+   the greatest treasure is family,
+   and the greatest joy is sharing
+   happiness with others.
+
+   <br><br>
+
+   Keep smiling and spreading joy!
+
+   <br><br>
+
+   <span class="gold">Merry Christmas! 🎄</span>
+  </p>
+ </div>
+
+ <button class="btn" onclick="next(8)">THE FINAL MAGIC →</button>
+
+</div>
+</section>
+
+<!-- 8 FINAL -->
+
+<section class="screen" id="s8">
+<div class="wrap">
+
+ <div class="top">THE MAGIC OF CHRISTMAS IS LOVE</div>
+
+ <div class="big">2026</div>
+
+ <h1 style="font-size:42px">MERRY CHRISTMAS!</h1>
+
+ <div class="script">To my wonderful sister ♡</div>
+
+ <div class="line"></div>
+
+ <p>
+ May your home be filled with laughter,
+ your heart with peace,
+ and your days with countless reasons
+ to smile.
+
+ <br><br>
+
+ Thank you for being a special part
+ of my life.
+
+ <br><br>
+
+ I hope this little surprise makes
+ your Christmas a little more magical.
+ </p>
+
+ <div class="script">With lots of love ❤️</div>
+
+ <p class="gold">YOUR BROTHER</p>
+
+ <footer>MADE WITH LOVE • FOREVER FAMILY</footer>
+
+ <button class="btn" onclick="celebrate()">CELEBRATE AGAIN 🎆</button>
+
+ <br>
+
+ <button class="btn outline" onclick="next(1)">REPLAY ↻</button>
+
+</div>
+</section>
+
+<script>
+
+// NAVIGATION
+
+let current=1;
+
+function next(n){
+ document.getElementById("s"+current).classList.remove("active");
+ document.getElementById("s"+n).classList.add("active");
+ current=n;
+ window.scrollTo(0,0);
+
+ if(n===6)startTyping();
+ if(n===8)celebrate();
+}
+
+// COUNTDOWN
+
+const target=new Date("2026-12-25T00:00:00+05:30");
+
+function updateTimer(){
+ let diff=Math.max(0,target-new Date());
+
+ document.getElementById("d").textContent=
+ Math.floor(diff/86400000);
+
+ document.getElementById("h").textContent=
+ Math.floor(diff/3600000)%24;
+
+ document.getElementById("m").textContent=
+ Math.floor(diff/60000)%60;
+
+ document.getElementById("s").textContent=
+ Math.floor(diff/1000)%60;
+}
+
+updateTimer();
+setInterval(updateTimer,1000);
+
+// GIFT
+
+let opened=false;
+
+function openGift(){
+ if(opened)return;
+ opened=true;
+
+ document.getElementById("gift").textContent="✨";
+
+ setTimeout(()=>{
+  document.getElementById("gift").style.display="none";
+  document.getElementById("giftMessage").style.display="block";
+  burst(innerWidth/2,innerHeight/2);
+ },400);
+}
+
+// LETTER
+
+const message=`I just wanted to take a moment to wish you something beautiful.
+
+Christmas is a time for happiness, kindness and togetherness.
+
+I hope you always find reasons to smile, even on difficult days. I hope you achieve all the things you dream about and never stop believing in yourself.
+
+Thank you for all the little moments, laughs and memories.
+
+You may not realise it, but having a sister like you is something truly special.
+
+May this Christmas bring you warmth, peace and endless happiness.
+
+Keep shining, keep smiling and always stay the wonderful person you are.
+
+Merry Christmas!
+
+With lots of love,
+Your Brother ❤️`;
+
+let started=false;
+let index=0;
+
+function startTyping(){
+ if(started)return;
+ started=true;
+
+ function type(){
+  if(index>=message.length)return;
+
+  document.getElementById("typed").textContent+=message[index];
+  index++;
+
+  setTimeout(type,23);
+ }
+ type();
+}
+
+function showFull(){
+ started=true;
+ index=message.length;
+ document.getElementById("typed").textContent=message;
+}
+
+// SNOW ANIMATION
+
+const snow=document.getElementById("snow");
+const sx=snow.getContext("2d");
+
+function resizeSnow(){
+ snow.width=innerWidth;
+ snow.height=innerHeight;
+}
+
+resizeSnow();
+window.addEventListener("resize",resizeSnow);
+
+let flakes=[];
+
+for(let i=0;i<130;i++){
+ flakes.push({
+  x:Math.random()*innerWidth,
+  y:Math.random()*innerHeight,
+  r:Math.random()*3+1,
+  speed:Math.random()*1.5+.4,
+  drift:Math.random()*1-.5
+ });
+}
+
+function drawSnow(){
+ sx.clearRect(0,0,snow.width,snow.height);
+
+ flakes.forEach(f=>{
+  f.y+=f.speed;
+  f.x+=f.drift;
+
+  if(f.y>innerHeight){
+   f.y=-5;
+   f.x=Math.random()*innerWidth;
+  }
+
+  if(f.x>innerWidth)f.x=0;
+  if(f.x<0)f.x=innerWidth;
+
+  sx.fillStyle="#ffffff";
+  sx.globalAlpha=.7;
+  sx.beginPath();
+  sx.arc(f.x,f.y,f.r,0,Math.PI*2);
+  sx.fill();
+ });
+
+ sx.globalAlpha=1;
+ requestAnimationFrame(drawSnow);
+}
+
+drawSnow();
+
+// FIREWORKS
+
+const fc=document.getElementById("fireworks");
+const fx=fc.getContext("2d");
+
+fc.width=innerWidth;
+fc.height=innerHeight;
+
+window.addEventListener("resize",()=>{
+ fc.width=innerWidth;
+ fc.height=innerHeight;
+});
+
+let sparks=[];
+
+function burst(x,y){
+ for(let i=0;i<65;i++){
+  let a=Math.random()*Math.PI*2;
+  let speed=Math.random()*4+1;
+
+  sparks.push({
+   x,y,
+   vx:Math.cos(a)*speed,
+   vy:Math.sin(a)*speed,
+   life:90
+  });
+ }
+}
+
+function fireLoop(){
+ fx.clearRect(0,0,fc.width,fc.height);
+
+ sparks.forEach((p,i)=>{
+  p.x+=p.vx;
+  p.y+=p.vy;
+  p.vy+=.03;
+  p.life--;
+
+  fx.globalAlpha=Math.max(0,p.life/90);
+  fx.fillStyle="#f1ce82";
+  fx.beginPath();
+  fx.arc(p.x,p.y,2,0,Math.PI*2);
+  fx.fill();
+
+  if(p.life<=0)sparks.splice(i,1);
+ });
+
+ fx.globalAlpha=1;
+ requestAnimationFrame(fireLoop);
+}
+
+fireLoop();
+
+let celebrationTimer;
+
+function celebrate(){
+ burst(innerWidth*.5,innerHeight*.3);
+ burst(innerWidth*.2,innerHeight*.4);
+ burst(innerWidth*.8,innerHeight*.4);
+
+ clearInterval(celebrationTimer);
+
+ celebrationTimer=setInterval(()=>{
+  burst(
+   Math.random()*innerWidth,
+   Math.random()*innerHeight*.6
+  );
+ },900);
+}
+
+// ORIGINAL CHRISTMAS MELODY
+
+let audio=null;
+let playing=false;
+let musicTimer=null;
+let noteIndex=0;
+
+const notes=[523,659,784,659,587,698,880,784];
+
+function playNote(){
+ if(!audio||!playing)return;
+
+ let osc=audio.createOscillator();
+ let gain=audio.createGain();
+
+ osc.type="sine";
+ osc.frequency.value=notes[noteIndex%notes.length];
+
+ gain.gain.setValueAtTime(.035,audio.currentTime);
+ gain.gain.exponentialRampToValueAtTime(
+  .001,audio.currentTime+.5
+ );
+
+ osc.connect(gain);
+ gain.connect(audio.destination);
+
+ osc.start();
+ osc.stop(audio.currentTime+.5);
+
+ noteIndex++;
+}
+
+async function toggleMusic(){
+ if(!audio){
+  audio=new(window.AudioContext||window.webkitAudioContext)();
+ }
+
+ if(audio.state==="suspended")await audio.resume();
+
+ playing=!playing;
+
+ document.getElementById("musicBtn").textContent=
+ playing?"♫ MUSIC ON":"♫ MUSIC OFF";
+
+ if(playing){
+  playNote();
+  musicTimer=setInterval(playNote,600);
+ }else{
+  clearInterval(musicTimer);
+ }
+}
+
+</script>
+
+</body>
+</html>
